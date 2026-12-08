@@ -1,13 +1,14 @@
 **opencode · DeepSeek V4.1 Flash Free · Low**
+https://github.com/Przemek221/miob-2026
 
 ## Etap 1 — pierwsze uruchomienie i test
 
 ### 1. Rozpoznaj projekt
-Lab1 jest projektem, który przeprowadza klasyfikację wiadomości mailowych na podstawie zbioru Apache SpamAssassin. Klasyfikacja dotyczy tego, czy dana wiadomośc mailowa to spam.
+Lab1 jest częścią prototypu klasyfikacji wiadomości mailowych na podstawie zbioru Apache SpamAssassin. Na tym etapie nie trenujemy modelu ani nie klasyfikujemy wiadomości — `describe_data.py` odczytuje istniejące etykiety i tylko je zlicza.
 
-Skrypt describe_data.py czyta pliki CSV z folderu `data/`, przeprowadza klasyfikację a następnie zapisuje wyniki do folderu `results/` w formacie JSON. Wyniki składają się m.in. z liczby wiadomości ogółem, liczby wiadomości spam oraz liczby wiadomości "ham" czyli normalnych.
+Skrypt `describe_data.py` czyta wskazany plik CSV z folderu `data/`, sprawdza jego strukturę (kolumny `message_id`, `text`, `label`, unikalność identyfikatorów i poprawność etykiet), a następnie zapisuje raport do folderu `results/` w formacie JSON. Raport zawiera m.in. liczbę wiadomości ogółem, liczbę wiadomości `spam` oraz liczbę wiadomości `ham`, czyli normalnych. Skrypt nie trenuje modelu i nie decyduje, czy wiadomość jest spamem.
 
-Aby odpalić projekt wymagany jest Python w wersji min. 3.1. Następnie należy wykonać w zależności od celu:
+Aby uruchomić projekt, wymagany jest Python w wersji min. 3.10. Następnie należy wykonać w zależności od celu:
 
 1. Uruchomienie na danych ćwiczeniowych
 
@@ -20,6 +21,8 @@ Aby odpalić projekt wymagany jest Python w wersji min. 3.1. Następnie należy 
 3. Test działający na trzech syntetycznych wiadomościach (2 ham, 1 spam), raport tworzy w katalogu tymczasowym i go usuwa
 
     `py -3 -m unittest discover -s tests -v`
+
+Podczas uruchomienia role dzielą się następująco: model wybiera polecenie → aplikacja (OpenCode) obsługuje narzędzie terminala → komputer wykonuje skrypt → wynik wraca do modelu. W tej sesji polecenia wykonywał mój komputer z Windows i Pythonem 3.15.0, a nie zdalne środowisko aplikacji; potwierdza to m.in. pole `runtime` w raporcie.
 
 ### 3. Zleć wykonanie i odczyt raportu oraz odbierz wynik
 
@@ -41,7 +44,9 @@ Test uruchamia jako podproces pełnoprawny raport, jednak z przykładowymi wiado
 
 ## Etap 2 — dane się zmieniły
 
-Dane zostały poprawnie zmienione za pomocą agenta. Zgodnie z konwersacją aktualny raport ma stosunek ham do spam 4:4, natomiast dane wskazują na stosunek 3:5. Liczba wszystkich wiadomości nie zmieni się. Aby ponownie uzyskać aktualny raport trzeba jeszcze raz odpalić analizę.
+W pliku `exercise.csv` zmieniona została etykieta wiadomości `exercise-003`. Nowa etykieta to "spam" (wcześniej "ham"). 
+
+Dane zostały poprawnie zmienione za pomocą agenta. Zgodnie z konwersacją aktualny raport ma stosunek ham do spam 4:4, natomiast dane po zmianie wskazują na stosunek 3:5. Liczba wszystkich wiadomości nie zmieni się. Zmieni się stosunek liczby etykiet. Aby ponownie uzyskać aktualny raport trzeba jeszcze raz odpalić analizę.
 
 Ponowna analiza została wykonana:
 ![alt text]({04AD2A83-EA9C-49AB-8058-5878CCDECBBE}.png)
